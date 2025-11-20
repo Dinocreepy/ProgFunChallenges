@@ -23,34 +23,13 @@ int main(int argc, char* argv[]) // tried to make showshop a function, got frust
     int player2Item;
     int player3Item;
     item items[7];
-    items[0].name = "Great sword";
-    items[0].type = "Knight";
-    items[0].price = 40;
-    items[0].damage = 100;
-    items[1].name = "Scimitar";
-    items[1].type = "Knight";
-    items[1].price = 35;
-    items[1].damage = 75;
-    items[2].name = "Dagger";
-    items[2].type = "Knight";
-    items[2].price = 10;
-    items[2].damage = 35;
-    items[3].name = "Longbow";
-    items[3].type = "Archer";
-    items[3].price = 20;
-    items[3].damage = 55;
-    items[4].name = "Crossbow";
-    items[4].type = "Archer";
-    items[4].price = 40;
-    items[4].damage = 100;
-    items[5].name = "Rusty Spear";
-    items[5].type = "Spearman";
-    items[5].price = 10;
-    items[5].damage = 35;
-    items[6].name = "Iron Spear";
-    items[6].type = "Spearman";
-    items[6].price = 20;
-    items[6].damage = 65;
+    items[0] = { "Great Sword", "Knight", 40, 100 };
+    items[1] = { "Scimitar", "Knight", 35, 75 };
+    items[2] = { "Dagger", "Knight", 10, 35 };
+    items[3] = { "Longbow", "Archer", 20, 55 };
+    items[4] = { "Crossbow", "Archer", 40, 100 };
+    items[5] = { "Rusty Spear", "Spearman", 10, 35 };
+    items[6] = { "Iron Spear", "Spearman", 20, 65 };
     cout << "Enter player #1's name: ";
     getline(cin, player1Name);
     cout << "\nEnter player #2's name: ";
@@ -148,6 +127,11 @@ int main(int argc, char* argv[]) // tried to make showshop a function, got frust
             items[player3Item].purchased = false;
         }
     }
+    cout << "The Party:\n";
+    cout << "- Player 1 (" << player1Name << "), role: " << items[player1Item].type << ", Weapon: " << items[player1Item].name << ", Damage: " << items[player1Item].damage << ".\n";
+    cout << "- Player 2 (" << player2Name << "), role: " << items[player2Item].type << ", Weapon: " << items[player2Item].name << ", Damage: " << items[player2Item].damage << ".\n";
+    cout << "- Player 3 (" << player3Name << "), role: " << items[player3Item].type << ", Weapon: " << items[player3Item].name << ", Damage: " << items[player3Item].damage << ".\n";
+    cout << "\nYou are situated in a snowy forest. A great beast comes forward...\n";
 
     return 0;
 }
